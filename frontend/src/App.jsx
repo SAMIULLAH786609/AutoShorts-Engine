@@ -1,6 +1,7 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 import { AuthProvider, useAuth } from './context/AuthContext'
 import { ThemeProvider } from './context/ThemeContext'
+import Landing        from './pages/Landing'
 import Login          from './pages/Login'
 import Register       from './pages/Register'
 import ForgotPassword from './pages/ForgotPassword'
@@ -46,9 +47,11 @@ export default function App() {
             <Route path="/schedule"   element={<Protected><Schedule /></Protected>} />
             <Route path="/settings"   element={<Protected><Settings /></Protected>} />
 
+            {/* Landing */}
+            <Route path="/"  element={<Landing />} />
+
             {/* Default */}
-            <Route path="/"  element={<Navigate to="/dashboard" replace />} />
-            <Route path="*"  element={<Navigate to="/dashboard" replace />} />
+            <Route path="*"  element={<Navigate to="/" replace />} />
           </Routes>
         </BrowserRouter>
       </AuthProvider>
