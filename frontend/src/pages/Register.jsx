@@ -32,10 +32,10 @@ export default function Register() {
     <div className="auth-page">
       <ThemeToggleFloating />
       <div className="auth-card">
-        <div className="auth-logo">
+        <Link to="/" className="auth-logo" style={{textDecoration:'none'}}>
           <div className="auth-logo-icon">🎬</div>
           <span className="auth-logo-text gradient-text">AutoShorts</span>
-        </div>
+        </Link>
 
         <h1 className="auth-title">Create your account</h1>
         <p className="auth-subtitle">Start automating your YouTube Shorts today — free</p>

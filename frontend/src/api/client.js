@@ -7,6 +7,7 @@ if (apiURL !== '/api' && !apiURL.endsWith('/api')) {
 
 const api = axios.create({
   baseURL: apiURL,
+  timeout: 25000,
   headers: { 'Content-Type': 'application/json' },
 })
 
@@ -42,6 +43,12 @@ api.interceptors.response.use(
  * rendering that directly crashes React ("Objects are not valid as a React child").
  */
 export function errorMessage(err, fallback = 'Something went wrong. Please try again.') {
+  if (!err?.response) {
+    if (err?.code === 'ECONNABORTED') {
+      return 'Server took too long to respond (timeout). Please wait a moment and try again.'
+    }
+    return 'Cannot reach the backend server. Please make sure the server is online and try again.'
+  }
   const detail = err?.response?.data?.detail
   if (!detail) return fallback
   if (typeof detail === 'string') return detail
