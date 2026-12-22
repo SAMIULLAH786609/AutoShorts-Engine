@@ -220,6 +220,10 @@ export default function Settings() {
               <label className="form-label">Channel Niche / Topic Theme</label>
               <input className="form-input" type="text" placeholder="e.g. History facts, tech news, fitness tips"
                 value={settings.channel_niche} onChange={setSettingVal('channel_niche')} required />
+              <button type="button" className="btn btn-secondary btn-sm" style={{ alignSelf: 'flex-start', marginTop: 8 }}
+                onClick={() => setSettings(s => ({ ...s, channel_niche: 'Game stories | Original life-simulator comedy adventures and surprising character stories' }))}>
+                Use game-story preset
+              </button>
               <span className="form-hint">Used by the AI script generator to find trending topics matching this niche.</span>
             </div>
 

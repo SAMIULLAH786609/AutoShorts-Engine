@@ -112,7 +112,7 @@ def run_pipeline_for_user(
     """
     # ── Import pipeline services ─────────────────────────────
     from autoshorts.services.trend_sources   import collect_worldwide_trends
-    from autoshorts.services.gemini_service  import generate_topic_ideas, generate_video_plan, research_topic
+    from autoshorts.services.gemini_service  import generate_topic_ideas, generate_video_plan, research_topic, is_game_story_niche
     from autoshorts.services.voice_service   import generate_voice
     from autoshorts.services.video_collector import collect_scene_videos
     from autoshorts.services.renderer        import render_short
@@ -151,8 +151,9 @@ def run_pipeline_for_user(
     try:
         # ── Step 1: Collect trends ────────────────────────────────
         check_cancelled()
-        trends = collect_worldwide_trends()
-        if not trends:
+        game_stories = is_game_story_niche(user.channel_niche or "")
+        trends = [] if game_stories else collect_worldwide_trends()
+        if not trends and not game_stories:
             raise RuntimeError("No trend data available from any source")
 
         # ── Step 2: Select a fresh topic ─────────────────────────
@@ -184,7 +185,8 @@ def run_pipeline_for_user(
 
         # ── Step 3: Research ──────────────────────────────────────
         check_cancelled()
-        research = research_topic(topic)
+        research = ("Original fictional game story. Develop the chosen premise as fiction."
+                    if game_stories else research_topic(topic))
 
         # ── Step 4: Generate video plan ───────────────────────────
         check_cancelled()
@@ -214,7 +216,11 @@ def run_pipeline_for_user(
         check_cancelled()
         # Limit to a maximum of 3 keywords to prevent high RAM usage in MoviePy
         limited_keywords = plan.keywords[:3] if plan.keywords else []
-        video_paths = collect_scene_videos(limited_keywords, output_dir=user_dir)
+        if game_stories:
+            from autoshorts.services.game_story_visuals import create_game_story_clips
+            video_paths = create_game_story_clips(limited_keywords, topic, user_dir / "game_scenes")
+        else:
+            video_paths = collect_scene_videos(limited_keywords, output_dir=user_dir)
         gc.collect()  # Free download buffers before renderer loads clips
 
         # ── Step 7: Render ────────────────────────────────────────

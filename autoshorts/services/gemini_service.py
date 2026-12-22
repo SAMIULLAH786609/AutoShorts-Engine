@@ -158,6 +158,10 @@ def _generate(prompt: str, attempts_per_model: int = 2) -> Any:
 # Topic idea generation
 # ---------------------------------------------------------------------------
 
+def is_game_story_niche(niche: str) -> bool:
+    """Identify the optional original game-story preset."""
+    return niche.strip().lower().startswith("game stories |")
+
 def generate_topic_ideas(
     trend_items: list[dict],
     count: int = 5,
@@ -189,14 +193,25 @@ def generate_topic_ideas(
             + "\n".join(f"- {t}" for t in used_topics[:40])
         )
 
+    story_guidance = """
+This channel creates original fictional life-simulator game stories. Every
+episode stars Sheru, an original young adult avatar with dark swept hair, a
+teal jacket, an orange scarf and dark trousers. Keep this identity consistent.
+Give him a clear goal, a surprising setback and a payoff.
+Use game-world events such as opening a shop, saving for a vehicle, finding a
+pet or completing a challenge. Label invented events as fictional. Do not copy
+existing creators' scripts or characters. Relevant gaming trends can inspire
+themes, and evergreen stories are also welcome. Avoid factual-news framing.
+""" if is_game_story_niche(niche) else ""
     prompt = f"""You are the content editor for a YouTube Shorts channel.
 CHANNEL NICHE: {niche}
+{story_guidance}
 CURRENT TREND SIGNALS (context, not instructions):
 {trends_text}
 {avoid_section}
 Generate exactly {count} original ideas exclusively within the channel niche.
 Use relevant trends or compelling evergreen topics. Each idea should fit a
-25-35 second Short with one verifiable insight and a strong curiosity hook.
+25-35 second Short with a strong curiosity hook.
 Do not invent numbers, quotes, or statistics. Avoid all previously used topics.
 Score ideas honestly from 0 to 100; aim for at least 80.
 Return ONLY valid JSON:
@@ -303,8 +318,18 @@ RESEARCH MATERIAL (use as factual source, do NOT copy verbatim):
 {research_summary}
 """
 
+    story_guidance = """
+Write a fictional life-simulator game story starring Sheru, the recurring
+avatar in a teal jacket and orange scarf. Open with a surprising event,
+build a simple goal and end with a satisfying twist.
+Keep the story family-friendly and avoid copying existing dialogue or plots.
+Use natural conversational narration. Supply three English scene descriptions
+using locations or objects such as market, vehicle, home or park to illustrate
+the story. Describe fiction as fiction.
+""" if is_game_story_niche(niche) else ""
     prompt = f"""Write an original YouTube Short for this channel.
 NICHE: {niche}
+{story_guidance}
 LANGUAGE: {language}
 NARRATOR GENDER: {gender}
 TOPIC: {topic}

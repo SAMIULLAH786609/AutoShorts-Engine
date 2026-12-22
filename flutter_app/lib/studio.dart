@@ -731,6 +731,10 @@ class _SettingsPageState extends State<SettingsPage> {
         controller: niche,
         decoration: const InputDecoration(labelText: 'Channel niche'),
       ),
+      TextButton(
+        onPressed: () => niche.text = 'Game stories | Original life-simulator comedy adventures and surprising character stories',
+        child: const Text('Use Sheru game-story series'),
+      ),
       const SizedBox(height: 16),
       choice('Language', language, [
         'English',
