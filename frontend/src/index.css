@@ -324,6 +324,79 @@ select.form-input { cursor: pointer; }
               var(--bg-base);
 }
 
+/* Animated aurora for the account screens. */
+.auth-page { isolation: isolate; overflow: hidden; }
+.auth-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.auth-orb {
+  position: absolute;
+  width: clamp(300px, 48vw, 850px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  filter: blur(45px);
+  opacity: .56;
+  will-change: transform;
+}
+.auth-orb-violet {
+  top: -32%; left: -12%;
+  background: radial-gradient(circle, #9564ff 0%, #a78bfa 32%, transparent 70%);
+  animation: auth-drift-violet 19s ease-in-out infinite alternate;
+}
+.auth-orb-cyan {
+  right: -14%; bottom: -37%;
+  background: radial-gradient(circle, #22d3ee 0%, #60a5fa 34%, transparent 70%);
+  animation: auth-drift-cyan 23s ease-in-out infinite alternate;
+}
+.auth-orb-pink {
+  left: 18%; bottom: -42%; width: clamp(250px, 35vw, 620px);
+  background: radial-gradient(circle, #f472b6 0%, #c084fc 35%, transparent 70%);
+  animation: auth-drift-pink 17s ease-in-out infinite alternate;
+}
+.auth-grid {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(rgba(124,58,237,.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(124,58,237,.12) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse at center, transparent 12%, black 85%);
+  animation: auth-grid-drift 16s linear infinite;
+}
+.auth-spark {
+  position: absolute;
+  width: var(--size); height: var(--size);
+  border-radius: 50%;
+  background: #a78bfa;
+  box-shadow: 0 0 10px 2px rgba(139,92,246,.55);
+  animation: auth-spark-float 6s ease-in-out var(--delay) infinite alternate;
+}
+.auth-page .auth-card {
+  position: relative;
+  background: color-mix(in srgb, var(--bg-card) 94%, transparent);
+  backdrop-filter: blur(18px);
+}
+.auth-page .theme-toggle-floating { z-index: 2; }
+@keyframes auth-drift-violet { to { transform: translate(35%, 30%) scale(1.15); } }
+@keyframes auth-drift-cyan { to { transform: translate(-30%, -25%) scale(1.12); } }
+@keyframes auth-drift-pink { to { transform: translate(35%, -30%) scale(.9); } }
+@keyframes auth-grid-drift { to { background-position: 56px 56px; } }
+@keyframes auth-spark-float {
+  from { opacity: .22; transform: translateY(0); }
+  to { opacity: .9; transform: translateY(-22px); }
+}
+:root[data-theme="dark"] .auth-orb { opacity: .3; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .auth-orb { opacity: .3; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .auth-orb, .auth-grid, .auth-spark { animation: none; will-change: auto; }
+}
+
+
 .auth-card {
   width: 100%;
   max-width: 420px;

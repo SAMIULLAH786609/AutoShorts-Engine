@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import api, { errorMessage } from '../api/client'
 import ThemeToggleFloating from '../components/ThemeToggleFloating'
+import AuthBackdrop from '../components/AuthBackdrop'
 
 export default function ResetPassword() {
   const [searchParams]            = useSearchParams()
@@ -33,6 +34,7 @@ export default function ResetPassword() {
 
   if (!token) return (
     <div className="auth-page">
+      <AuthBackdrop />
       <ThemeToggleFloating />
       <div className="auth-card">
         <div className="alert alert-error">Invalid reset link. Please request a new one.</div>
@@ -43,6 +45,7 @@ export default function ResetPassword() {
 
   return (
     <div className="auth-page">
+      <AuthBackdrop />
       <ThemeToggleFloating />
       <div className="auth-card">
         <div className="auth-logo">

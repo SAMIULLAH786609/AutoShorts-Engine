@@ -3,6 +3,7 @@ import { errorMessage } from '../api/client'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import ThemeToggleFloating from '../components/ThemeToggleFloating'
+import AuthBackdrop from '../components/AuthBackdrop'
 
 export default function Login() {
   const [email, setEmail]       = useState('')
@@ -28,6 +29,7 @@ export default function Login() {
 
   return (
     <div className="auth-page">
+      <AuthBackdrop />
       <ThemeToggleFloating />
       <div className="auth-card">
         <Link to="/" className="auth-logo" style={{textDecoration:'none'}}>
