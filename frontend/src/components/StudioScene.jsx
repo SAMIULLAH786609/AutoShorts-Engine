@@ -1,12 +1,24 @@
-import { useId } from 'react'
+import { useId, useRef, useState } from 'react'
 
 export default function StudioScene({ step, steps, onStep }) {
+  const sceneRef = useRef(null)
+  const [replay, setReplay] = useState(0)
+  const moveScene = event => {
+    if (event.pointerType !== 'mouse' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const box = event.currentTarget.getBoundingClientRect()
+    sceneRef.current?.style.setProperty('--scene-x', ((event.clientX - box.left) / box.width - .5) * 16 + 'px')
+    sceneRef.current?.style.setProperty('--scene-y', ((event.clientY - box.top) / box.height - .5) * 12 + 'px')
+  }
+  const resetScene = () => {
+    sceneRef.current?.style.setProperty('--scene-x', '0px')
+    sceneRef.current?.style.setProperty('--scene-y', '0px')
+  }
   const id = useId().replace(/:/g, '')
   const paint = name => 'url(#' + id + name + ')'
   return (
-    <div className="studio-scene">
-      <div className="studio-scene-label"><span /> LIVE STUDIO</div>
-      <svg className="studio-illustration" viewBox="0 0 560 480" role="img" aria-label="Animated film camera character on a luminous studio stage">
+    <div className="studio-scene" data-step={step} ref={sceneRef} onPointerMove={moveScene} onPointerLeave={resetScene}>
+      <button type="button" className="studio-scene-label" onClick={() => setReplay(n => n + 1)} title="Replay studio animation"><span /> REPLAY MOTION ↻</button>
+      <svg key={replay} className="studio-illustration" viewBox="0 0 560 480" role="img" aria-label="Animated film camera character on a luminous studio stage">
         <defs>
           <radialGradient id={id+'halo'}><stop stopColor="#46eab2" stopOpacity=".65"/><stop offset=".55" stopColor="#107d68" stopOpacity=".25"/><stop offset="1" stopColor="#072b26" stopOpacity="0"/></radialGradient>
           <linearGradient id={id+'body'} x1="0" y1="0" x2=".85" y2="1"><stop stopColor="#e0fff0"/><stop offset=".16" stopColor="#6de4bd"/><stop offset=".5" stopColor="#20a887"/><stop offset=".82" stopColor="#11705f"/><stop offset="1" stopColor="#084c43"/></linearGradient>
@@ -16,7 +28,13 @@ export default function StudioScene({ step, steps, onStep }) {
           <linearGradient id={id+'stage'} x2="0" y2="1"><stop stopColor="#357c6c"/><stop offset="1" stopColor="#0a302b"/></linearGradient>
           <radialGradient id={id+'floor'}><stop stopColor="#66dfb0"/><stop offset=".65" stopColor="#237b62"/><stop offset="1" stopColor="#14463b"/></radialGradient>
           <filter id={id+'blur'} x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="8"/></filter>
+          <linearGradient id={id+"beam"} x2="0" y2="1"><stop stopColor="#baffd2" stopOpacity=".3"/><stop offset="1" stopColor="#66ffad" stopOpacity="0"/></linearGradient>
         </defs>
+        <path className="studio-light-beam" d="M270 0h20l112 340H158z" fill={paint("beam")}/>
+        <g className="studio-dust" fill="#b7ffd1">
+          <circle cx="125" cy="146" r="2.2"/><circle cx="412" cy="126" r="2"/><circle cx="151" cy="301" r="1.8"/>
+          <circle cx="376" cy="71" r="2.4"/><circle cx="445" cy="198" r="1.8"/><circle cx="202" cy="61" r="1.6"/>
+        </g>
         <ellipse cx="282" cy="225" rx="272" ry="222" fill={paint('halo')}/>
         <g className="studio-orbits" fill="none" stroke="#77efc1">
           <ellipse cx="280" cy="240" rx="235" ry="91" transform="rotate(-20 280 240)" opacity=".27"/>
@@ -29,6 +47,7 @@ export default function StudioScene({ step, steps, onStep }) {
         <path d="M105 365v22c0 27 78 48 175 48s175-21 175-48v-22z" fill={paint('stage')} stroke="#3b9d7a"/>
         <ellipse cx="280" cy="365" rx="175" ry="46" fill={paint('floor')} stroke="#72e9b8" strokeWidth="2"/>
         <ellipse cx="280" cy="365" rx="151" ry="36" fill="none" stroke="#a5ffd6" opacity=".46"/>
+        <ellipse className="studio-stage-pulse" cx="280" cy="365" rx="150" ry="35" fill="none" stroke="#adffd1" strokeWidth="2"/>
         <ellipse cx="280" cy="363" rx="91" ry="19" fill="#082d25" opacity=".6" filter={paint('blur')}/>
         <g className="studio-character">
           <g stroke={paint('metal')} strokeWidth="16" strokeLinecap="round" fill="none">
@@ -53,22 +72,22 @@ export default function StudioScene({ step, steps, onStep }) {
           <g transform="translate(223 120) rotate(-12)">
             <circle r="36" fill={paint('metal')} stroke="#b0f9d8" strokeWidth="2"/>
             <circle r="27" fill="#124c40"/>
-            <g fill="#4bb68f"><circle cy="-15" r="8"/><circle cx="15" cy="5" r="8"/><circle cx="-15" cy="5" r="8"/></g>
+            <g className="studio-reel" fill="#4bb68f"><circle cy="-15" r="8"/><circle cx="15" cy="5" r="8"/><circle cx="-15" cy="5" r="8"/></g>
             <circle r="4" fill="#b0e6ce"/>
           </g>
           <g transform="translate(305 114) rotate(12)">
             <circle r="43" fill={paint('metal')} stroke="#b0f9d8" strokeWidth="2"/>
             <circle r="33" fill="#124c40"/>
-            <g fill="#4bb68f"><circle cy="-19" r="9"/><circle cx="19" cy="6" r="9"/><circle cx="-19" cy="6" r="9"/></g>
+            <g className="studio-reel" fill="#4bb68f"><circle cy="-19" r="9"/><circle cx="19" cy="6" r="9"/><circle cx="-19" cy="6" r="9"/></g>
             <circle r="5" fill="#b0e6ce"/>
           </g>
         </g>
-        <g className="studio-satellite" transform="translate(449 283) rotate(16)">
+        <g transform="translate(449 283) rotate(16)"><g className="studio-satellite">
           <rect x="-26" y="-21" width="52" height="43" rx="8" fill={paint('side')} stroke="#79ddb3"/>
           <path d="M-26-14l52-9v-12l-52 9z" fill="#8ce8bc" stroke="#d3ffe3"/>
           <path d="M-19-25l7 7m7-12 7 8m8-11 7 8" stroke="#195c4b" strokeWidth="5"/>
           <path d="M-12 0h24m-24 8h17" stroke="#86dcb8" strokeWidth="2" opacity=".7"/>
-        </g>
+        </g></g>
       </svg>
       <div className="studio-scene-footer">
         <div><small>PIPELINE PREVIEW</small><strong>{steps[step].title}</strong></div>
@@ -79,3 +98,5 @@ export default function StudioScene({ step, steps, onStep }) {
     </div>
   )
 }
+
+

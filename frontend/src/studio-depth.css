@@ -50,3 +50,28 @@
 .landing-page[data-landing-theme="light"] .landing-nav-wrap { background: rgba(237,247,239,.96); }
 .landing-page[data-landing-theme="light"] .landing-hero { background: radial-gradient(ellipse at 75% 45%,#b4e5c7 0%,transparent 52%), #eff7ef; }
 .landing-page[data-landing-theme="light"] .landing-brand-text, .landing-page[data-landing-theme="light"] .landing-hero-title .gradient-text { background: linear-gradient(110deg,#147044,#087c65); background-clip: text; -webkit-background-clip: text; }
+
+/* Studio motion */
+.studio-scene-label { cursor: pointer; font-family: inherit; transition: background .2s, border-color .2s; }
+.studio-scene-label:hover { background: #20573b; border-color: #8ae8a7; }
+.studio-scene-label:focus-visible { outline: 2px solid #a7ffc4; outline-offset: 3px; }
+.studio-illustration { transform: translate(var(--scene-x,0px),var(--scene-y,0px)); transition: transform .35s ease-out; }
+.studio-reel { transform-box: fill-box; transform-origin: center; animation: reel-spin 3s linear infinite; }
+.studio-light-beam { transform-origin: 50% 0%; animation: beam-sweep 6s ease-in-out infinite alternate; pointer-events: none; }
+.studio-stage-pulse { transform-box: fill-box; transform-origin: center; animation: stage-ripple 2.8s ease-out infinite; }
+.studio-dust { animation: dust-drift 4s ease-in-out infinite alternate; }
+.studio-satellite { transform-box: fill-box; transform-origin: center; animation: satellite-float 3.5s ease-in-out infinite; }
+.studio-orbits { stroke-dasharray: 5 9; animation: orbit-travel 15s linear infinite; }
+.studio-scene[data-step="1"] .studio-light-beam { opacity: .65; }
+.studio-scene[data-step="2"] .studio-dust { fill: #85e7ff; }
+.studio-scene[data-step="3"] .studio-stage-pulse { stroke: #e5ffd0; animation-duration: 1.5s; }
+@keyframes reel-spin { to { transform: rotate(360deg); } }
+@keyframes beam-sweep { from { transform: rotate(-13deg); opacity: .35; } to { transform: rotate(13deg); opacity: .85; } }
+@keyframes stage-ripple { 0% { transform: scale(.82); opacity: .7; } 85%,100% { transform: scale(1.13); opacity: 0; } }
+@keyframes dust-drift { from { transform: translateY(5px); opacity: .35; } to { transform: translateY(-8px); opacity: 1; } }
+@keyframes satellite-float { 0%,100% { transform: translateY(0) rotate(-4deg); } 50% { transform: translateY(-10px) rotate(5deg); } }
+@keyframes orbit-travel { to { stroke-dashoffset: -140; } }
+@media (prefers-reduced-motion: reduce) {
+  .studio-reel, .studio-light-beam, .studio-stage-pulse, .studio-dust, .studio-satellite, .studio-orbits { animation: none; }
+  .studio-illustration { transform: none; transition: none; }
+}
