@@ -5,7 +5,7 @@ const ThemeContext = createContext(null)
 function getInitialTheme() {
   const saved = localStorage.getItem('autoshorts-theme')
   if (saved === 'light' || saved === 'dark') return saved
-  return window.matchMedia?.('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
+  return 'light'
 }
 
 export function ThemeProvider({ children }) {
@@ -32,3 +32,4 @@ export function useTheme() {
   if (!ctx) throw new Error('useTheme must be used within ThemeProvider')
   return ctx
 }
+

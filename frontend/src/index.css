@@ -13,11 +13,11 @@
   --border-bright: rgba(255,255,255,0.14);
 
   /* Brand Gradient */
-  --brand-1: #7c3aed;
+  --brand-1: #3a7ced;
   --brand-2: #4f46e5;
   --brand-3: #06b6d4;
   --gradient: linear-gradient(135deg, var(--brand-1), var(--brand-2));
-  --gradient-text: linear-gradient(135deg, #a78bfa, #60a5fa);
+  --gradient-text: linear-gradient(135deg, #8bb4fa, #60a5fa);
 
   /* Text */
   --text-primary:   #f1f1f8;
@@ -25,14 +25,14 @@
   --text-muted:     #5a5a70;
 
   /* Accent used for inline links (needs to darken on light bg for contrast) */
-  --link: #a78bfa;
+  --link: #8bb4fa;
 
   /* Status Colors */
   --green:  #22c55e;
   --red:    #ef4444;
   --yellow: #f59e0b;
   --blue:   #3b82f6;
-  --purple: #a855f7;
+  --purple: #5591f7;
 
   /* Toggle / switch track (inactive state) */
   --toggle-off: #3f3f46;
@@ -74,14 +74,14 @@
     --text-secondary: #55556b;
     --text-muted:     #85859c;
 
-    --link: #6d28d9;
-    --gradient-text: linear-gradient(135deg, #7c3aed, #4338ca);
+    --link: #2869d9;
+    --gradient-text: linear-gradient(135deg, #3a7ced, #4338ca);
 
     --green:  #16a34a;
     --red:    #dc2626;
     --yellow: #b45309;
     --blue:   #2563eb;
-    --purple: #9333ea;
+    --purple: #3377ea;
 
     --toggle-off: #d4d4e0;
 
@@ -110,14 +110,14 @@
   --text-secondary: #55556b;
   --text-muted:     #85859c;
 
-  --link: #6d28d9;
-  --gradient-text: linear-gradient(135deg, #7c3aed, #4338ca);
+  --link: #2869d9;
+  --gradient-text: linear-gradient(135deg, #3a7ced, #4338ca);
 
   --green:  #16a34a;
   --red:    #dc2626;
   --yellow: #b45309;
   --blue:   #2563eb;
-  --purple: #9333ea;
+  --purple: #3377ea;
 
   --toggle-off: #d4d4e0;
 
@@ -344,7 +344,7 @@ select.form-input { cursor: pointer; }
 }
 .auth-orb-violet {
   top: -32%; left: -12%;
-  background: radial-gradient(circle, #9564ff 0%, #a78bfa 32%, transparent 70%);
+  background: radial-gradient(circle, #649dff 0%, #8bb4fa 32%, transparent 70%);
   animation: auth-drift-violet 19s ease-in-out infinite alternate;
 }
 .auth-orb-cyan {
@@ -354,7 +354,7 @@ select.form-input { cursor: pointer; }
 }
 .auth-orb-pink {
   left: 18%; bottom: -42%; width: clamp(250px, 35vw, 620px);
-  background: radial-gradient(circle, #f472b6 0%, #c084fc 35%, transparent 70%);
+  background: radial-gradient(circle, #f472b6 0%, #84b0fc 35%, transparent 70%);
   animation: auth-drift-pink 17s ease-in-out infinite alternate;
 }
 .auth-grid {
@@ -370,7 +370,7 @@ select.form-input { cursor: pointer; }
   position: absolute;
   width: var(--size); height: var(--size);
   border-radius: 50%;
-  background: #a78bfa;
+  background: #8bb4fa;
   box-shadow: 0 0 10px 2px rgba(139,92,246,.55);
   animation: auth-spark-float 6s ease-in-out var(--delay) infinite alternate;
 }
@@ -1017,7 +1017,7 @@ tbody td {
 }
 
 .landing-caption-accent {
-  color: #a78bfa;
+  color: #8bb4fa;
 }
 
 .landing-phone-bottom {
