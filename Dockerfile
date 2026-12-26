@@ -26,6 +26,7 @@ COPY config.py run.py make_video.py ./
 COPY autoshorts/*.py ./autoshorts/
 COPY autoshorts/services/*.py ./autoshorts/services/
 COPY backend/*.py ./backend/
+COPY backend/web ./backend/web
 COPY backend/routers/*.py ./backend/routers/
 
 # Create all folders used by the app

@@ -10,7 +10,11 @@ from __future__ import annotations
 import logging
 from contextlib import asynccontextmanager
 
+from pathlib import Path
+
 from fastapi import FastAPI
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.cors import CORSMiddleware
 
 from backend.config import FRONTEND_URL, IS_PRODUCTION
@@ -115,8 +119,27 @@ def health():
     return {"status": "ok", "service": "autoshorts-backend"}
 
 
+WEB_DIR = Path(__file__).resolve().parent / "web"
+
+if (WEB_DIR / "assets").is_dir():
+    app.mount("/assets", StaticFiles(directory=WEB_DIR / "assets"), name="web-assets")
+
+@app.get("/icon.svg")
+def web_icon():
+    return FileResponse(WEB_DIR / "icon.svg")
+
 @app.get("/")
+@app.get("/login")
+@app.get("/register")
+@app.get("/forgot-password")
+@app.get("/reset-password")
+@app.get("/dashboard")
+@app.get("/history")
+@app.get("/schedule")
+@app.get("/settings")
 def root():
+    if (WEB_DIR / "index.html").is_file():
+        return FileResponse(WEB_DIR / "index.html")
     return {
         "message": "AutoShorts Engine API",
         "docs":    "/docs",

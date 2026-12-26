@@ -1,0 +1,18 @@
+/* Layered surfaces and a floating studio preview */
+.landing-hero { overflow: hidden; background: radial-gradient(ellipse at 75% 38%, rgba(124,58,237,.20), transparent 52%), radial-gradient(ellipse at 95% 85%, rgba(6,182,212,.15), transparent 45%); }
+.landing-hero-visual { position: relative; isolation: isolate; perspective: 1100px; padding: 24px 12px; }
+.landing-hero-visual::before, .landing-hero-visual::after { content: ""; position: absolute; z-index: -1; pointer-events: none; }
+.landing-hero-visual::before { width: 72%; height: 72%; left: 14%; top: 12%; border-radius: 50%; background: radial-gradient(circle at 28% 22%, #e9d5ff, #a855f7 25%, #4f46e5 56%, #172554 83%); filter: blur(12px); opacity: .48; animation: studio-glow 7s ease-in-out infinite alternate; }
+.landing-hero-visual::after { width: 100%; height: 72%; left: 0; top: 18%; border: 1px solid rgba(168,85,247,.5); border-radius: 50%; transform: rotate(-18deg) scaleY(.86); box-shadow: 0 0 22px rgba(124,58,237,.22), inset 0 0 18px rgba(6,182,212,.12); }
+.landing-preview-shell { transform: rotateY(-8deg) rotateX(4deg); transform-style: preserve-3d; transition: transform .45s ease, box-shadow .45s ease; box-shadow: 12px 20px 0 -12px rgba(100,75,180,.27), 0 32px 65px rgba(79,70,229,.24); }
+.landing-hero-visual:hover .landing-preview-shell { transform: rotateY(0) rotateX(0) translateY(-5px); }
+.landing-phone-frame { box-shadow: 5px 8px 0 rgba(79,70,229,.25), 0 14px 26px rgba(30,20,65,.22); }
+.landing-step-list { transform: translateZ(14px); }
+.landing-feature-card, .landing-workflow-card, .app-layout .card { transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; box-shadow: 0 3px 0 var(--border-bright), var(--shadow-card); }
+.landing-feature-card:hover, .landing-workflow-card:hover { transform: translateY(-5px); box-shadow: 0 7px 0 -2px rgba(124,58,237,.18), 0 16px 32px rgba(79,70,229,.16); }
+.landing-feature-icon, .landing-workflow-icon, .landing-brand-icon, .auth-logo-icon { box-shadow: inset 0 1px 1px rgba(255,255,255,.45), 0 4px 0 rgba(79,70,229,.16); }
+.auth-page .auth-card { box-shadow: 0 5px 0 rgba(124,58,237,.12), 0 24px 70px rgba(79,70,229,.18); }
+.auth-orb { box-shadow: inset -18px -22px 45px rgba(79,70,229,.16); }
+@keyframes studio-glow { from { transform: translateY(0) scale(.96); } to { transform: translateY(-12px) scale(1.07); } }
+@media (max-width: 680px) { .landing-preview-shell { transform: none; } .landing-hero-visual::after { display: none; } }
+@media (prefers-reduced-motion: reduce) { .landing-hero-visual::before { animation: none; } .landing-preview-shell, .landing-feature-card, .landing-workflow-card { transition: none; } }
