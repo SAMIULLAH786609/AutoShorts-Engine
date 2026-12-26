@@ -24,6 +24,7 @@ import {
 } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
 import { useTheme } from '../context/ThemeContext'
+import StudioScene from '../components/StudioScene'
 
 const PIPELINE_STEPS = [
   {
@@ -141,7 +142,7 @@ export default function Landing() {
   }, [])
 
   const dashboardTarget = user ? '/dashboard' : '/login'
-  const currentPreview = PIPELINE_STEPS[activeStep]
+
 
   const scrollToSection = id => {
     setMobileOpen(false)
@@ -150,7 +151,7 @@ export default function Landing() {
   }
 
   return (
-    <div className="landing-page">
+    <div className="landing-page" data-landing-theme={theme}>
       {/* ── Top Navbar ── */}
       <header className="landing-nav-wrap">
         <nav className="landing-nav" aria-label="Primary navigation">
@@ -268,67 +269,8 @@ export default function Landing() {
               </div>
             </div>
 
-            {/* Interactive Pipeline + 9:16 Short Preview */}
             <div className="landing-hero-visual">
-              <div className="landing-preview-shell">
-                <div className="landing-preview-topbar">
-                  <div className="landing-dots">
-                    <span /><span /><span />
-                  </div>
-                  <span className="landing-preview-label">AutoShorts Pipeline Studio</span>
-                  <span className="badge badge-success">Automated</span>
-                </div>
-
-                <div className="landing-preview-body">
-                  {/* Left: 9:16 Short Frame Mockup */}
-                  <div className="landing-phone-frame">
-                    <div className="landing-phone-top">
-                      <span className="landing-short-pill">#SHORTS</span>
-                      <span className="landing-fps-pill">9:16 • 30fps</span>
-                    </div>
-
-                    <div className="landing-phone-captions">
-                      <div className="landing-caption-box">
-                        <span>{currentPreview.caption}</span>
-                        <span className="landing-caption-accent">{currentPreview.captionSub}</span>
-                      </div>
-                    </div>
-
-                    <div className="landing-phone-bottom">
-                      <div className="landing-wave" aria-hidden="true">
-                        <span /><span /><span /><span /><span /><span />
-                      </div>
-                      <div className="landing-phone-meta">{currentPreview.badge}</div>
-                    </div>
-                  </div>
-
-                  {/* Right: Step Selector */}
-                  <div className="landing-step-list">
-                    {PIPELINE_STEPS.map((item, idx) => {
-                      const Icon = item.icon
-                      const isActive = idx === activeStep
-                      return (
-                        <button
-                          key={item.id}
-                          type="button"
-                          className={`landing-step-btn${isActive ? ' active' : ''}`}
-                          onClick={() => setActiveStep(idx)}
-                        >
-                          <div className="landing-step-icon">
-                            <Icon size={16} />
-                          </div>
-                          <div className="landing-step-text">
-                            <div className="landing-step-title">
-                              <span>{item.step}. {item.title}</span>
-                            </div>
-                            <div className="landing-step-sub">{item.subtitle}</div>
-                          </div>
-                        </button>
-                      )
-                    })}
-                  </div>
-                </div>
-              </div>
+              <StudioScene step={activeStep} steps={PIPELINE_STEPS} onStep={setActiveStep} />
             </div>
           </div>
         </section>
@@ -468,3 +410,5 @@ export default function Landing() {
     </div>
   )
 }
+
+
